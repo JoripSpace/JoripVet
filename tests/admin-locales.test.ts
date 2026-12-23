@@ -92,6 +92,7 @@ test('admin locale controls language, preserves stored text, and survives a new 
     const storedText = [
       'SELECT name,description FROM boards',
       'SELECT field_label,description FROM board_fields',
+      'SELECT value FROM board_fields,json_each(options_json)',
       'SELECT title,body,excerpt FROM posts',
       'SELECT title,description FROM courses',
       'SELECT name,description FROM products',

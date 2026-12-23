@@ -1,135 +1,63 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>김도윤 ♥ 이서아 결혼합니다</title><meta name="description" content="2027년 5월 15일 토요일 오후 2시, 조립컨벤션 3층 가든홀"><meta property="og:title" content="김도윤 ♥ 이서아 결혼합니다"><meta property="og:description" content="2027년 5월 15일 토요일 오후 2시, 조립컨벤션 3층 가든홀"><meta property="og:image" content="/hero.webp"><meta name="theme-color" content="#f7f3ee"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap"><link rel="stylesheet" href="/site.css"><script defer src="/app.js"></script></head>
-<body id="top">
-<button type="button" id="bgm" aria-pressed="false" aria-label="배경 음악 켜기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button>
-<audio id="audio" src="/bgm.mp3" loop preload="none"></audio>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조립동물병원</title>
+<meta name="description" content="강아지와 고양이를 한 아이당 30분씩 예약제로 진료합니다. 진료시간과 비용, 증상별 안내를 확인해 보세요.">
+<meta property="og:title" content="조립동물병원">
+<meta property="og:description" content="강아지와 고양이를 한 아이당 30분씩 예약제로 진료합니다. 진료시간과 비용, 증상별 안내를 확인해 보세요.">
+<meta property="og:image" content="/hero.webp">
+<link rel="icon" type="image/svg+xml" href="/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="stylesheet" href="/site.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<div class="hero">
+ <svg class="seam" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-60 770C200 700 420 790 640 850S1000 930 1080 1000"/><path class="up" d="M760-60C700 120 820 210 1010 200S1380 90 1500 210"/></svg>
+ <header><a class="logo" href="#">조립동물병원</a><nav aria-label="주 메뉴"><a href="#hours">진료시간</a><a href="#first">첫 방문</a><a href="#cost">비용</a><a href="#apply">예약 신청</a><a href="#come">오시는 길</a></nav></header>
+ <div class="in">
+  <div><h1>말 못 하니까,<br>더 오래 봅니다</h1><p>강아지와 고양이를 진료합니다. 한 아이당 30분씩 예약을 받아 충분히 살피고 설명해 드립니다.</p>
+  <div class="state"><a class="btn" href="tel:02-000-0000">전화로 예약하기</a><span id="state" role="status"></span></div></div>
+  <div class="dog"><img src="hero.webp" alt="입을 벌리고 카메라를 바라보는 허스키" fetchpriority="high"></div>
+ </div>
+</div>
 <main>
-<header class="cover">
- <img id="hero" src="/hero.webp" alt="정원에서 마주 보고 웃는 신랑과 신부" width="960" height="1200" fetchpriority="high">
- <div class="petals" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <div class="cover-text">
-  <p class="eyebrow">THE WEDDING OF</p>
-  <h1><span id="groom-name">김도윤</span><i aria-hidden="true">&amp;</i><span class="skip">그리고</span><span id="bride-name">이서아</span></h1>
-  <p class="cover-date" id="cover-date">2027. 05. 15 SAT · PM 2:00</p>
-  <p class="cover-place" id="cover-place">조립컨벤션 3층 가든홀</p>
- </div>
- <a class="scroll" href="#greeting" aria-label="초대 글로 이동"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
-</header>
-
-<section id="greeting" aria-labelledby="greeting-title">
- <p class="label" aria-hidden="true">INVITATION</p>
- <h2 id="greeting-title">소중한 분들을 초대합니다</h2>
- <div id="message"><p>봄의 끝자락에서 저희 두 사람이 한 걸음을 함께 내딛습니다.</p><p>서로의 오늘을 아끼며 살아가겠습니다.<br>귀한 걸음 하시어 축복해 주시면 더없는 기쁨으로 간직하겠습니다.</p></div>
- <dl class="parents">
-  <div><dt id="groom-parents">김정훈 · 박미영<small>의 아들</small></dt><dd id="groom-short">도윤</dd></div>
-  <div><dt id="bride-parents">이상철 · 최은희<small>의 딸</small></dt><dd id="bride-short">서아</dd></div>
- </dl>
- <button type="button" class="outline" id="contact-open" hidden>연락하기</button>
+<section id="sign">
+ <h2>오늘 어떤 점이 걱정되세요?</h2>
+ <div class="sign"><ul data-board="signs"></ul><div class="ans" id="ans" aria-live="polite"></div></div>
 </section>
 
-<section id="day" aria-labelledby="day-title">
- <p class="label" aria-hidden="true">WEDDING DAY</p>
- <h2 id="day-title">예식 일시</h2>
- <p class="when" id="when">2027년 5월 15일 토요일 오후 2시</p>
- <table class="calendar" id="calendar"><caption class="skip">예식이 있는 달 달력</caption></table>
- <ol class="countdown" id="countdown" aria-hidden="true">
-  <li><b data-unit="d">0</b><span>DAYS</span></li><li><b data-unit="h">0</b><span>HOUR</span></li><li><b data-unit="m">0</b><span>MIN</span></li><li><b data-unit="s">0</b><span>SEC</span></li>
- </ol>
- <p class="dday" id="dday" role="status"></p>
+<section class="band" id="hours">
+ <div><h2>진료시간</h2><p>점심시간인 1시부터 2시까지는 전화만 받습니다. 접수는 진료가 끝나기 30분 전까지 해 주세요.</p><p class="note">일요일과 공휴일에는 쉽니다. 쉬는 날 급한 일이 생기면 가까운 24시간 동물병원으로 가 주세요.</p></div>
+ <ul class="week" data-board="hours"></ul>
 </section>
 
-<section id="gallery" aria-labelledby="gallery-title">
- <p class="label" aria-hidden="true">GALLERY</p>
- <h2 id="gallery-title">우리의 순간</h2>
- <ul></ul>
+<section class="first" id="first">
+ <h2>처음 오시는 날</h2>
+ <img class="a" src="hug.webp" alt="보호자가 강아지를 안고 있는 모습" loading="lazy">
+ <ol data-board="steps"></ol>
 </section>
 
-<section id="location" aria-labelledby="location-title">
- <p class="label" aria-hidden="true">LOCATION</p>
- <h2 id="location-title">오시는 길</h2>
- <p class="venue"><strong id="venue">조립컨벤션 3층 가든홀</strong><span id="address">서울특별시 성동구 왕십리로 00</span><a id="call" href="tel:020000000">Tel. 02-000-0000</a></p>
- <div class="maps">
-  <a id="naver-map" href="https://map.naver.com/" target="_blank" rel="noopener"><span class="map-badge naver" aria-hidden="true">N</span>네이버 지도</a>
-  <a id="kakao-map" href="https://map.kakao.com/" target="_blank" rel="noopener"><span class="map-badge kakao" aria-hidden="true">K</span>카카오맵</a>
-  <button type="button" id="copy-address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>주소 복사</button>
- </div>
- <dl id="transport"></dl>
+<section class="cost" id="cost">
+ <div><h2>비용</h2><p>몸무게와 상태에 따라 달라지는 항목은 진찰 후 금액을 먼저 알려 드립니다.</p></div>
+ <table><thead><tr><th scope="col">항목</th><th scope="col">강아지</th><th scope="col">고양이</th></tr></thead><tbody data-board="costs"></tbody></table>
 </section>
 
-<section id="accounts" aria-labelledby="accounts-title" hidden>
- <p class="label" aria-hidden="true">WITH HEART</p>
- <h2 id="accounts-title">마음 전하실 곳</h2>
- <p class="lead">참석이 어려우신 분들을 위해 계좌번호를 적어 두었습니다.<br>너그러운 마음으로 양해 부탁드립니다.</p>
- <div class="sides"></div>
+<section class="apply" id="apply">
+ <div><h2>진료 예약 신청</h2><p id="notice"></p></div>
+ <form id="form" hidden><div id="fields"></div><label class="agree"><input type="checkbox" id="consent" required><span></span></label><button type="submit">신청 보내기</button><p id="result" role="status"></p></form>
 </section>
 
-<section id="rsvp" aria-labelledby="rsvp-title" hidden>
- <p class="label" aria-hidden="true">R.S.V.P.</p>
- <h2 id="rsvp-title">참석 의사 전달</h2>
- <p class="lead">축하의 마음으로 참석해 주시는 분들을 정성껏 모실 수 있도록<br>참석 여부를 미리 알려 주세요.</p>
- <button type="button" class="solid" id="rsvp-open">참석 의사 전달하기</button>
+<section class="come" id="come">
+ <img src="rest.webp" alt="나무 바닥에 엎드려 쉬는 허스키" loading="lazy">
+ <div><h2>오시는 길</h2><ul><li data-info="address"></li></ul><ul class="more" data-lines="notice"></ul><a class="btn" href="tel:02-000-0000"><span data-info="phone">02-000-0000</span></a></div>
 </section>
-
-<section id="guestbook" aria-labelledby="guestbook-title">
- <p class="label" aria-hidden="true">GUESTBOOK</p>
- <h2 id="guestbook-title">축하 메시지</h2>
- <ul id="messages"></ul>
- <div class="row">
-  <button type="button" class="outline" id="more" hidden>더 보기</button>
-  <button type="button" class="solid" id="guest-open">축하 메시지 남기기</button>
- </div>
-</section>
-
-<section class="ending" aria-labelledby="ending-title">
- <img id="ending-photo" src="/g5.webp" alt="" width="960" height="1200" loading="lazy">
- <div>
-  <h2 id="ending-title">감사합니다</h2>
-  <p id="ending-message">저희의 새로운 시작을 함께해 주셔서 감사합니다.<br>서로 아끼며 예쁘게 살겠습니다.</p>
-  <p class="sign" id="footer-names">도윤 · 서아</p>
- </div>
-</section>
-
-<footer>
- <div class="row">
-  <button type="button" class="outline" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>공유하기</button>
-  <button type="button" class="outline" id="copy-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>링크 복사</button>
- </div>
- <p class="credit">배경 음악 · 바흐 「예수, 인간 소망의 기쁨」(BWV 147)<br>Orchestra Gli Armonici · Musopen (CC0)</p>
-</footer>
 </main>
-
-<p id="toast" role="status" aria-live="polite"></p>
-
-<dialog id="contact" class="sheet" aria-labelledby="contact-title">
- <div class="sheet-head"><h2 id="contact-title">연락하기</h2><button type="button" class="close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <div id="contact-list"></div>
-</dialog>
-
-<dialog id="rsvp-dialog" class="sheet" aria-labelledby="rsvp-dialog-title">
- <div class="sheet-head"><h2 id="rsvp-dialog-title">참석 의사 전달</h2><button type="button" class="close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <p class="lead" id="rsvp-notice"></p>
- <form novalidate id="rsvp-form">
-  <div id="rsvp-fields"></div>
-  <label class="check"><input id="rsvp-consent" type="checkbox" required><span></span></label>
-  <button type="submit" class="solid">보내기</button>
-  <p class="result" id="rsvp-result" role="status"></p>
- </form>
-</dialog>
-
-<dialog id="guest-dialog" class="sheet" aria-labelledby="guest-dialog-title">
- <div class="sheet-head"><h2 id="guest-dialog-title">축하 메시지 남기기</h2><button type="button" class="close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
- <form id="guest-form" novalidate>
-  <label>이름<input name="name" required minlength="2" maxlength="20" autocomplete="name"></label>
-  <label>축하 메시지<textarea name="message" required minlength="2" maxlength="300" rows="4"></textarea></label>
-  <label><span id="captcha-question">자동 입력 방지 문제를 불러오고 있습니다.</span><input name="answer" inputmode="numeric" required maxlength="3"></label>
-  <button type="submit" class="solid">남기기</button>
-  <p class="result" id="guest-result" role="status"></p>
- </form>
-</dialog>
-
-<dialog id="viewer" aria-label="사진 크게 보기">
- <button type="button" class="close" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
- <img alt="">
- <div class="nav"><button type="button" data-step="-1" aria-label="이전 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span role="status"></span><button type="button" data-step="1" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
-</dialog>
-</body></html>
+<footer>조립동물병원 <span data-info="business"></span></footer>
+</body>
+</html>

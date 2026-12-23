@@ -1,16 +1,15 @@
-
 import {build} from 'esbuild'
-import {readFileSync,writeFileSync} from 'node:fs'
+import {readFileSync,readdirSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
+const types={webp:'image/webp',svg:'image/svg+xml; charset=utf-8'}
 const assets={}
 let page=readFileSync('frontend/index.html','utf8')
 function add(name,bytes,type){
  const version=createHash('sha1').update(bytes).digest('hex').slice(0,10)
  assets['/'+name]={type,version,data:bytes.toString('base64')}
- page=page.replaceAll('/'+name,'/'+name+'?v='+version)
+ page=page.replaceAll('"/'+name+'"','"/'+name+'?v='+version+'"')
 }
-for(const name of ["hero","g0","g1","g2","g3","g4","g5"])add(name+'.webp',readFileSync('frontend/assets/'+name+'.webp'),'image/webp')
-add('bgm.mp3',readFileSync('frontend/assets/bgm.mp3'),'audio/mpeg')
+for(const name of readdirSync('frontend/assets').sort())add(name,readFileSync('frontend/assets/'+name),types[name.split('.').pop()])
 add('site.css',readFileSync('frontend/site.css'),'text/css; charset=utf-8')
 add('app.js',readFileSync('frontend/app.js'),'text/javascript; charset=utf-8')
 writeFileSync('frontend/generated.ts','export const PAGE='+JSON.stringify(page)+';\nexport const ASSETS:Record<string,{version:string,type:string,data:string}>='+JSON.stringify(assets)+';\n')

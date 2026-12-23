@@ -5,10 +5,9 @@ for(const file of fs.readdirSync('migrations').sort()){try{db.exec(fs.readFileSy
 console.log(db.prepare('select slug from boards').all().map(row=>row.slug))
 const visible="deleted_at IS NULL AND approval_status='approved' AND ((status='published' AND (published_at IS NULL OR published_at<=1)) OR (status='scheduled' AND scheduled_at<=1)) AND visibility='public'"
 const plans=[
- `SELECT * FROM posts WHERE board='gallery' AND ${visible} ORDER BY display_order ASC,id ASC LIMIT 24`,
- `SELECT * FROM posts WHERE board='guestbook' AND ${visible} ORDER BY created_at DESC,id DESC LIMIT 10 OFFSET 10`,
- "SELECT id,status,created_at FROM form_submissions WHERE form_id='rsvp' ORDER BY created_at DESC,id LIMIT 30",
- "SELECT * FROM forms WHERE slug='rsvp'",
+ `SELECT * FROM posts WHERE board='signs' AND ${visible} ORDER BY display_order ASC,id ASC LIMIT 24`,
+ "SELECT id,status,created_at FROM form_submissions WHERE form_id='consultation' ORDER BY created_at DESC,id LIMIT 30",
+ "SELECT * FROM forms WHERE slug='consultation'",
 ]
 for(const q of plans){
  const plan=db.prepare('EXPLAIN QUERY PLAN '+q).all().map(r=>r.detail).join(' | ')
