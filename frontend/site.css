@@ -124,3 +124,5 @@ footer{padding:28px var(--side) 48px;font-size:15px}
 #fields input,#fields select,#fields textarea{border:2px solid var(--ink);border-radius:18px;background:#fff}
 #form button{min-height:60px;padding:0 36px;border-radius:30px;background:var(--ink);color:#fff;font-size:19px;font-weight:700}
 #form button:hover:enabled{background:#0a241d}
+aside{padding:8px 20px;background:var(--ink);color:#fff;font-size:15px;text-align:center}
+aside a{color:inherit;font-weight:700}
