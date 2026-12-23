@@ -1,10 +1,11 @@
 {
   "schema_version": 1,
+  "template_id": "template_ae9b59195dcac8d4864132b6",
   "slug": "jorip-vet",
-  "name": "조립동물병원",
+  "name": "동물병원 Jorip",
   "version": "1.0.0",
-  "description": "동물병원 홈페이지 템플릿입니다. 증상별로 언제 와야 하는지 알려 주고, 지금 진료 중인지 자동으로 표시하며, 진료 예약 신청을 접수합니다.",
-  "category": "general",
+  "description": "동물병원을 위한 홈페이지 템플릿입니다. 증상별로 언제 내원해야 하는지 알려 주고, 지금 진료 중인지 자동으로 표시하며 진료 예약 신청을 받으세요.",
+  "category": "business",
   "source_root": ".",
   "default_ref": "main",
   "manifest_path": "joripspace-template.json"
