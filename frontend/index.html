@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>조립동물병원</title>
+<title>조립동물병원 | 강아지·고양이 30분 예약제 진료</title>
 <meta name="description" content="강아지와 고양이를 한 아이당 30분씩 예약제로 진료합니다. 진료시간과 비용, 증상별 안내를 확인해 보세요.">
-<meta property="og:title" content="조립동물병원">
+<meta property="og:title" content="조립동물병원 | 강아지·고양이 30분 예약제 진료">
 <meta property="og:description" content="강아지와 고양이를 한 아이당 30분씩 예약제로 진료합니다. 진료시간과 비용, 증상별 안내를 확인해 보세요.">
 <meta property="og:image" content="/hero.webp">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
@@ -15,49 +15,82 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <link rel="stylesheet" href="/site.css">
 <script defer src="/app.js"></script>
+<script type="module" src="/scene.js"></script>
 </head>
 <body>
 <div class="hero">
  <svg class="seam" viewBox="0 0 1440 860" preserveAspectRatio="none" aria-hidden="true"><path d="M-60 770C200 700 420 790 640 850S1000 930 1080 1000"/><path class="up" d="M760-60C700 120 820 210 1010 200S1380 90 1500 210"/></svg>
- <header><a class="logo" href="#">조립동물병원</a><nav aria-label="주 메뉴"><a href="#hours">진료시간</a><a href="#first">첫 방문</a><a href="#cost">비용</a><a href="#apply">예약 신청</a><a href="#come">오시는 길</a></nav></header>
+ <header><a class="logo" href="#">조립동물병원</a><nav aria-label="주 메뉴"><a href="#sign">증상 안내</a><a href="#hours">진료시간</a><a href="#first">첫 방문</a><a href="#cost">진료비</a><a href="#apply">예약</a></nav></header>
  <div class="in">
   <div><h1>말 못 하니까,<br>더 오래 봅니다</h1><p>강아지와 고양이를 진료합니다. 한 아이당 30분씩 예약을 받아 충분히 살피고 설명해 드립니다.</p>
-  <div class="state"><a class="btn" href="tel:02-000-0000">전화로 예약하기</a><span id="state" role="status"></span></div></div>
-  <div class="dog"><img src="hero.webp" alt="입을 벌리고 카메라를 바라보는 허스키" fetchpriority="high"></div>
+  <div class="state"><a class="btn" href="tel:<!--SSR_TEL-->">전화로 예약하기</a><span id="state" role="status"></span></div></div>
+  <div class="play">
+   <svg id="pet" viewBox="0 0 760 770" role="group" aria-label="공을 따라 보는 허스키"></svg>
+   <p>공을 던지거나 머리를 쓰다듬어 보세요 <button type="button" id="rest">가만히 있기</button></p>
+  </div>
+  <div class="dog"><img src="/hero.webp" alt="입을 벌리고 카메라를 바라보는 허스키" loading="lazy"></div>
  </div>
 </div>
 <main>
 <section id="sign">
  <h2>오늘 어떤 점이 걱정되세요?</h2>
- <div class="sign"><ul data-board="signs"></ul><div class="ans" id="ans" aria-live="polite"></div></div>
+ <div class="sign"><ul data-board="signs"><!--SSR_SIGNS--></ul><div class="ans" id="ans" aria-live="polite"><!--SSR_ANS--></div></div>
 </section>
 
 <section class="band" id="hours">
  <div><h2>진료시간</h2><p>점심시간인 1시부터 2시까지는 전화만 받습니다. 접수는 진료가 끝나기 30분 전까지 해 주세요.</p><p class="note">일요일과 공휴일에는 쉽니다. 쉬는 날 급한 일이 생기면 가까운 24시간 동물병원으로 가 주세요.</p></div>
- <ul class="week" data-board="hours"></ul>
+ <ul class="week" data-board="hours"><!--SSR_HOURS--></ul>
 </section>
 
 <section class="first" id="first">
  <h2>처음 오시는 날</h2>
- <img class="a" src="hug.webp" alt="보호자가 강아지를 안고 있는 모습" loading="lazy">
- <ol data-board="steps"></ol>
+ <img class="a" src="/hug.webp" alt="보호자가 강아지를 안고 있는 모습">
+ <ol data-board="steps"><!--SSR_STEPS--></ol>
 </section>
 
 <section class="cost" id="cost">
- <div><h2>비용</h2><p>몸무게와 상태에 따라 달라지는 항목은 진찰 후 금액을 먼저 알려 드립니다.</p></div>
- <table><thead><tr><th scope="col">항목</th><th scope="col">강아지</th><th scope="col">고양이</th></tr></thead><tbody data-board="costs"></tbody></table>
+ <div class="cost-head">
+  <div>
+   <h2>기본 진료비 안내</h2>
+   <p>몸무게와 상태에 따라 달라지는 항목은 진찰 후 금액을 먼저 알려 드립니다.</p>
+  </div>
+  <div class="pet-tabs" role="group" aria-label="반려동물별 비용 보기">
+   <button type="button" data-filter="all" aria-pressed="true">함께 보기</button>
+   <button type="button" data-filter="dog" aria-pressed="false">강아지</button>
+   <button type="button" data-filter="cat" aria-pressed="false">고양이</button>
+  </div>
+ </div>
+ <div class="cost-grid" id="cost-grid" data-board="costs" data-view="all"><!--SSR_COSTS--></div>
 </section>
 
 <section class="apply" id="apply">
- <div><h2>진료 예약 신청</h2><p id="notice"></p></div>
- <form id="form" hidden><div id="fields"></div><label class="agree"><input type="checkbox" id="consent" required><span></span></label><button type="submit">신청 보내기</button><p id="result" role="status"></p></form>
+ <div class="book-shell">
+  <div class="book-banner">
+   <div>
+    <h2>진료 예약 신청</h2>
+    <p id="notice"><!--SSR_FORM_DESC--></p>
+   </div>
+   <div class="book-quick">
+    <span class="book-state" id="book-state"></span>
+    <a class="btn-lite" href="tel:<!--SSR_TEL-->">급한 증상은 바로 전화 <strong data-info="phone"><!--SSR_PHONE--></strong></a>
+   </div>
+  </div>
+  <form id="form" hidden>
+   <div id="fields"></div>
+   <div class="book-submit">
+    <label class="agree"><input type="checkbox" id="consent" required><span></span></label>
+    <button type="submit">예약 신청 보내기</button>
+   </div>
+   <p id="result" role="status"></p>
+  </form>
+ </div>
 </section>
 
 <section class="come" id="come">
- <img src="rest.webp" alt="나무 바닥에 엎드려 쉬는 허스키" loading="lazy">
- <div><h2>오시는 길</h2><ul><li data-info="address"></li></ul><ul class="more" data-lines="notice"></ul><a class="btn" href="tel:02-000-0000"><span data-info="phone">02-000-0000</span></a></div>
+ <img src="/rest.webp" alt="나무 바닥에 엎드려 쉬는 허스키">
+ <div><h2>오시는 길</h2><ul><li data-info="address"><!--SSR_ADDRESS--></li></ul><ul class="more" data-lines="notice"><!--SSR_NOTICES--></ul><a class="btn" href="tel:<!--SSR_TEL-->"><span data-info="phone"><!--SSR_PHONE--></span></a></div>
 </section>
 </main>
-<footer>조립동물병원 <span data-info="business"></span></footer>
+<footer>조립동물병원 <span data-info="business"><!--SSR_BUSINESS--></span></footer>
 </body>
 </html>
