@@ -1,7 +1,7 @@
 const $=(s,root=document)=>root.querySelector(s)
 const $$=(s,root=document)=>[...root.querySelectorAll(s)]
 const api='/api/cms/v1/'
-// 움직이는 첫 화면을 쓸 수 있는 기기에서만 켠다. 그 밖에는 기본 화면이 그대로 보인다.
+// 움직이는 메인 화면을 쓸 수 있는 기기에서만 켠다. 그 밖에는 기본 화면이 그대로 보인다.
 const hero=$('.hero')
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)hero.classList.add('live')
 $('script[src^="/scene.js"]')?.addEventListener('error',()=>hero.classList.remove('live'))
