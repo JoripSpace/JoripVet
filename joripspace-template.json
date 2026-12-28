@@ -5,7 +5,7 @@
   "name": "동물병원 Jorip",
   "version": "1.1.0",
   "description": "동물병원을 위한 홈페이지 템플릿입니다. 공을 던지면 물어 오는 강아지가 첫 화면에서 맞이하고, 증상별 내원 시점과 지금 진료 중인지를 알려 주며 진료 예약 신청을 받으세요.",
-  "category": "medical",
+  "category": "business",
   "source_root": ".",
   "default_ref": "main",
   "manifest_path": "joripspace-template.json"
