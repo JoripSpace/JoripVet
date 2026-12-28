@@ -4,7 +4,7 @@ import {PAGE,ASSETS} from './generated.ts'
 
 type BoardItem={slug:string;title:string;excerpt:string;imageKey:string|null;imageAlt:string|null;fields:Record<string,string>}
 type FormField={key:string;label:string;type:string;required:boolean;options?:string[]}
-type FormData={id:string;version:string;title:string;description:string;consentText:string;state:string;fields:FormField[]}
+type FormData={id:string;version:number;title:string;description:string;consentText:string;state:string;fields:FormField[]}
 type SiteData={boards:Record<string,BoardItem[]>;form:FormData|null}
 
 const BOARD_SLUGS=['info','signs','hours','steps','costs'] as const
@@ -48,7 +48,7 @@ async function loadSiteData(db:D1Database):Promise<SiteData>{
  if(formRow&&formRow.enabled){
   let fields:FormField[]=[]
   try{fields=JSON.parse(formRow.fields_json||'[]')}catch{}
-  form={id:formRow.id,version:String(formRow.updated_at||1),title:formRow.title,description:formRow.description||'',consentText:formRow.consent_text||'',state:'open',fields}
+  form={id:formRow.id,version:formRow.updated_at,title:formRow.title,description:formRow.description||'',consentText:formRow.consent_text||'',state:'open',fields}
  }
  return {boards,form}
 }
