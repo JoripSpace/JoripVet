@@ -66,7 +66,7 @@ app.get('*', async c => {
         '읽기 전용 계정입니다. 방문자가 보낸 신청과 체험 세션은 매일 자정에 삭제됩니다.',
         html`<form method="post" action="/admin"><button class="button full-button" type="submit">체험 관리자로 로그인</button></form>`))
     }
-  } else if (!Object.hasOwn(ASSETS, path) && !['/', '/assets/admin.css', '/assets/admin.js', '/assets/admin-speculation-rules.json', '/assets/quill.js',
+  } else if (!Object.hasOwn(ASSETS, path) && !['/', '/sitemap.xml', '/robots.txt', '/assets/admin.css', '/assets/admin.js', '/assets/admin-speculation-rules.json', '/assets/quill.js',
     '/api/cms/v1/forms/consultation'].includes(path)
     && !new RegExp(`^/api/cms/v1/boards/(${boards})/posts(?:/[a-z0-9-]+)?$`).test(path)) return c.notFound()
   return cms.fetch(c.req.raw, c.env, c.executionCtx)
