@@ -3,7 +3,7 @@
   "template_id": "template_ae9b59195dcac8d4864132b6",
   "slug": "jorip-vet",
   "name": "동물병원 Jorip",
-  "version": "1.1.2",
+  "version": "1.1.3",
   "description": "동물병원을 위한 홈페이지 템플릿입니다. 공을 던지면 물어 오는 강아지가 방문자를 맞이하고, 증상별 내원 시점과 지금 진료 중인지를 알려 주며 진료 예약 신청을 받으세요.",
   "category": "business",
   "source_root": ".",
