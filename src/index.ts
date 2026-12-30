@@ -150,7 +150,9 @@ import { ADMIN_STYLES } from './admin/assets.ts';
 import type { ActivityRow, AppEnv, AuditLogRow, InquiryRow, InquiryStatus, MediaAssetRow } from './types.ts';
 
 import { registerFrontend } from '../frontend/routes.ts';
+import { registerPageContent } from '../cms/extensions/page-content.ts';
 const app = new Hono<AppEnv>();
+registerPageContent(app);
 registerFrontend(app);
 const categories = new Set(Object.keys(categoryLabels));
 const statuses = new Set(Object.keys(statusLabels));
