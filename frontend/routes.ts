@@ -1,6 +1,7 @@
 import type {Hono} from 'hono'
 import type {AppEnv} from '../src/types.ts'
 import {PAGE,ASSETS} from './generated.ts'
+import {createPageClient,type PageClient} from '../cms/extensions/page-client.ts'
 
 type BoardItem={slug:string;title:string;excerpt:string;imageKey:string|null;imageAlt:string|null;fields:Record<string,string>}
 type FormField={key:string;label:string;type:string;required:boolean;options?:string[]}
@@ -12,45 +13,12 @@ const DAY_SCHEMA:Record<string,string>={월:'Monday',화:'Tuesday',수:'Wednesda
 const esc=(v:string)=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')
 const safeJson=(v:unknown)=>JSON.stringify(v).replace(/</g,'\\u003c')
 
-async function loadSiteData(db:D1Database):Promise<SiteData>{
- const boards:Record<string,BoardItem[]>={}
- const allIds:number[]=[]
- const byId=new Map<number,BoardItem>()
- for(const slug of BOARD_SLUGS){
-  const rows=await db.prepare(
-   `SELECT id,slug,title,excerpt,image_key,image_alt FROM posts
-    WHERE board=? AND deleted_at IS NULL AND approval_status='approved' AND visibility='public'
-    ORDER BY display_order ASC,id ASC LIMIT 24`
-  ).bind(slug).all<{id:number;slug:string;title:string;excerpt:string|null;image_key:string|null;image_alt:string|null}>()
-  boards[slug]=rows.results.map(r=>{
-   const item:BoardItem={slug:r.slug,title:r.title,excerpt:r.excerpt||'',imageKey:r.image_key,imageAlt:r.image_alt,fields:{}}
-   allIds.push(r.id)
-   byId.set(r.id,item)
-   return item
-  })
+async function loadSiteData(cms:PageClient):Promise<SiteData>{
+ const {boards,form}=await cms({boards:Object.fromEntries(BOARD_SLUGS.map(slug=>[slug,24])),form:'consultation'})
+ return {
+  boards:Object.fromEntries(BOARD_SLUGS.map(slug=>[slug,(boards[slug]||[]).map(({slug,title,excerpt,imageKey,imageAlt,fields})=>({slug,title,excerpt,imageKey:imageKey||null,imageAlt,fields}))])),
+  form:form&&{id:form.slug,version:form.version,title:form.title,description:form.description||'',consentText:form.consentText||'',state:form.state,fields:form.fields},
  }
- if(allIds.length){
-  const ph=allIds.map(()=>'?').join(',')
-  const fv=await db.prepare(
-   `SELECT v.post_id,f.field_key,v.value_text FROM post_field_values v
-    JOIN board_fields f ON f.id=v.field_id
-    WHERE v.post_id IN (${ph}) AND f.enabled=1 AND f.show_public=1`
-  ).bind(...allIds).all<{post_id:number;field_key:string;value_text:string|null}>()
-  for(const row of fv.results){
-   const item=byId.get(row.post_id)
-   if(item&&row.value_text!=null)item.fields[row.field_key]=row.value_text
-  }
- }
- const formRow=await db.prepare(
-  `SELECT id,title,description,fields_json,consent_text,enabled,updated_at FROM forms WHERE id='consultation' LIMIT 1`
- ).first<{id:string;title:string;description:string|null;fields_json:string;consent_text:string|null;enabled:number;updated_at:number}>()
- let form:FormData|null=null
- if(formRow&&formRow.enabled){
-  let fields:FormField[]=[]
-  try{fields=JSON.parse(formRow.fields_json||'[]')}catch{}
-  form={id:formRow.id,version:formRow.updated_at,title:formRow.title,description:formRow.description||'',consentText:formRow.consent_text||'',state:'open',fields}
- }
- return {boards,form}
 }
 
 function renderSsrHtml(origin:string,data:SiteData):string{
@@ -134,7 +102,7 @@ export function registerFrontend(app:Hono<AppEnv>){
  app.get('/',async c=>{
   const origin=new URL(c.req.url).origin
   let data:SiteData={boards:{},form:null}
-  try{data=await loadSiteData(c.env.DB)}catch{}
+  try{data=await loadSiteData(createPageClient(app,c))}catch(error){console.error('홈페이지 글을 읽지 못했습니다',error)}
   return c.html(renderSsrHtml(origin,data),200,{'Cache-Control':'max-age=0, must-revalidate'})
  })
  app.get('/sitemap.xml',c=>{
